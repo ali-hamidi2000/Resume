@@ -64,9 +64,9 @@ const edu = [['MSc in AI Engineering', '2024 – 2026'], ['BSc in Computer Engin
 const certs = [
   ['Supervised Machine Learning', 'DeepLearning.AI', 'dlai'],
   ['Unsupervised Learning, Recommenders, Reinforcement Learning', 'DeepLearning.AI', 'dlai'],
-  ['Deep Learning with PyTorch: Image Segmentation', 'Coursera', 'bx bxl-pytorch'],
-  ['Python Intermediate', 'Sololearn', 'bx bxl-python'],
-  ['JavaScript Intermediate', 'Sololearn', 'bx bxl-javascript'],
+  ['Deep Learning with PyTorch: Image Segmentation', 'Coursera', 'coursera'],
+  ['Python Intermediate', 'Sololearn', 'sololearn'],
+  ['JavaScript Intermediate', 'Sololearn', 'sololearn'],
 ];
 
 /* ===== Rendering ===== */
@@ -108,7 +108,7 @@ $('#skills-grid').innerHTML =
 
 $('#edu').innerHTML = edu.map(([t, y]) => `<div class="edu">${logo('qiau.jpg')}<div><h3>${t}</h3><p>Qazvin Islamic Azad University (QIAU)</p><p>${y}</p></div></div>`).join('');
 $('#certs').innerHTML = certs.map(([t, s, k]) => {
-  const ic = k === 'dlai' ? `<img src="${I}dlai.png" alt="">` : k.startsWith('bx') ? `<i class="${k}"></i>` : '';
+  const ic = `<img src="${I}${k}.png" alt="">`;
   return `<li><span class="logo">${ic}</span><div><strong>${t}</strong><span>${s}</span></div></li>`;
 }).join('');
 
