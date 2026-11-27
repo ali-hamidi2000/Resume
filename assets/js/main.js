@@ -27,7 +27,7 @@ const jobs = [
 
 const cats = { all: 'All', ai: 'AI and vision', web: 'Backend and web', hw: 'Embedded' };
 const projects = [
-  { cat: 'ai', wide: 1, img: 'shot-techno.jpg', title: 'Techno Vision: workforce productivity monitoring',
+  { cat: 'ai', img: 'shot-techno.jpg', title: 'Techno Vision: workforce productivity monitoring',
     desc: 'Computer vision system that monitors about 300 employees on factory lines and company facilities with minimal compute. It tracks productive presence at workstations, dress-code and safety-attire compliance, and excessive conversation, then turns the data into performance metrics for monthly bonus calculations.',
     client: ['tosan.png', 'Tosan Techno'], tags: ['Python', 'InsightFace', 'OpenCV', 'Flask', 'gRPC', 'WebRTC', 'RTSP', 'CCTV'] },
   { cat: 'ai', img: 'shot-roof.jpg', title: 'Face recognition and attendance monitoring',
