@@ -56,6 +56,7 @@ const skills = [
   ['Frontend', ['HTML', 'CSS', 'JavaScript', 'React', 'AJAX', 'Bootstrap', 'Sass', 'jQuery']],
   ['Data', ['SQL', 'PostgreSQL', 'MySQL', 'MongoDB', 'SQLite', 'Redis']],
   ['Embedded, desktop and streaming', ['Android (Java)', 'POS SDK', 'Linux', 'MES', 'Hardware diagnostics', 'PyQt5', 'Tkinter', 'Qt5', 'gRPC', 'WebRTC', 'RTSP']],
+  ['Engineering strengths', ['System debugging', 'Root-cause analysis', 'Performance optimization', 'Hardware–software integration', 'Test planning and validation', 'Rapid prototyping', 'Manufacturing handoff', 'Technical documentation', 'Cross-team collaboration', 'Remote project management', 'Continuous learning']],
 ];
 const langs = [['Python', 'Advanced', 3], ['C / C++', 'Advanced', 3], ['JavaScript', 'Advanced', 3], ['Java', 'Mid-level', 2]];
 const spoken = [['Persian', 'Native'], ['English', 'Professional working'], ['Turkish', 'Limited working'], ['Arabic', 'Limited working']];
