@@ -131,3 +131,67 @@ const spy = new IntersectionObserver((es) => es.forEach((e) => {
 }), { rootMargin: '-45% 0px -50% 0px' });
 document.querySelectorAll('main section[id]').forEach((s) => spy.observe(s));
 $('#yr').textContent = new Date().getFullYear();
+
+/* ===== Motion ===== */
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const fine = matchMedia('(hover: hover) and (pointer: fine)').matches;
+const bar = $('#bar');
+addEventListener('scroll', () => { bar.style.transform = `scaleX(${scrollY / (root.scrollHeight - innerHeight || 1)})`; }, { passive: true });
+
+if (!reduce) {
+  const h1 = $('h1'), name = h1.textContent;
+  h1.setAttribute('aria-label', name);
+  h1.innerHTML = [...name].map((c, i) => `<span class="ch" aria-hidden="true" style="--i:${i}">${c === ' ' ? '&nbsp;' : c}</span>`).join('');
+
+  const done = (el, ms) => setTimeout(() => el.classList.remove('rv', 'in'), ms);
+  const io = new IntersectionObserver((es) => es.forEach((e) => {
+    if (!e.isIntersecting) return;
+    io.unobserve(e.target); e.target.classList.add('in'); done(e.target, 1500);
+  }), { threshold: 0.12, rootMargin: '0px 0px -6% 0px' });
+  document.querySelectorAll('main section:not(.hero) :is(h2,.prose p,.facts div,.job,.card,.sk,.edu,.certs li,.mail,.cards a,.lead)')
+    .forEach((el, i) => { el.style.setProperty('--d', i % 5); el.classList.add('rv'); io.observe(el); });
+  new MutationObserver(() => [...grid.children].forEach((el, i) => {
+    el.style.setProperty('--d', i); el.classList.add('rv');
+    requestAnimationFrame(() => requestAnimationFrame(() => { el.classList.add('in'); done(el, 1500); }));
+  })).observe(grid, { childList: true });
+
+  const cio = new IntersectionObserver((es) => es.forEach((e) => {
+    if (!e.isIntersecting) return;
+    cio.unobserve(e.target);
+    const t = e.target, txt = t.textContent, m = txt.match(/\d+/); if (!m) return;
+    const end = +m[0], t0 = performance.now();
+    const tick = (now) => {
+      const p = Math.min((now - t0) / 1400, 1);
+      t.textContent = txt.replace(/\d+/, Math.round(end * (1 - (1 - p) ** 3)));
+      if (p < 1) requestAnimationFrame(tick);
+    };
+    requestAnimationFrame(tick);
+  }), { threshold: 0.6 });
+  document.querySelectorAll('.facts dt').forEach((d) => cio.observe(d));
+
+  if (fine) {
+    const st = $('.stage');
+    addEventListener('pointermove', (e) => {
+      st.style.setProperty('--ry', (e.clientX / innerWidth - 0.5) * 22 + 'deg');
+      st.style.setProperty('--rx', (0.5 - e.clientY / innerHeight) * 16 + 'deg');
+    });
+    grid.addEventListener('pointermove', (e) => {
+      const c = e.target.closest('.card'); if (!c) return;
+      const r = c.getBoundingClientRect(), x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
+      c.style.setProperty('--ry', (x - 0.5) * 10 + 'deg'); c.style.setProperty('--rx', (0.5 - y) * 8 + 'deg');
+      c.style.setProperty('--gx', x * 100 + '%'); c.style.setProperty('--gy', y * 100 + '%');
+    });
+    grid.addEventListener('pointerout', (e) => {
+      const c = e.target.closest('.card');
+      if (c && !c.contains(e.relatedTarget)) { c.style.removeProperty('--rx'); c.style.removeProperty('--ry'); }
+    });
+    document.querySelectorAll('.btn, .social a').forEach((b) => {
+      b.addEventListener('pointermove', (e) => {
+        const r = b.getBoundingClientRect();
+        b.style.setProperty('--mx', (e.clientX - r.left - r.width / 2) * 0.25 + 'px');
+        b.style.setProperty('--my', (e.clientY - r.top - r.height / 2) * 0.35 + 'px');
+      });
+      b.addEventListener('pointerleave', () => { b.style.removeProperty('--mx'); b.style.removeProperty('--my'); });
+    });
+  }
+}

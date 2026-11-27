@@ -14,6 +14,8 @@
 <script>try{var t=localStorage.getItem('theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');document.documentElement.dataset.theme=t}catch(e){}</script>
 </head>
 <body>
+<div id="bar" aria-hidden="true"></div>
+<div class="blobs" aria-hidden="true"><i></i><i></i><i></i></div>
 <header class="nav">
   <div class="wrap nav-in">
     <a href="#home" class="brand">Ali Hamidi</a>
@@ -40,10 +42,12 @@
     <div class="social" id="social-hero"></div>
   </div>
   <div class="hero-visual">
-    <div class="frame">
-      <img src="assets/img/ali.jpg" alt="Portrait of Ali Hamidi" width="352" height="403">
-      <span class="scan"></span>
-      <span class="box"><b>engineer 0.99</b></span>
+    <div class="stage">
+      <div class="frame"><img src="assets/img/ali.jpg" alt="Portrait of Ali Hamidi" width="352" height="403"></div>
+      <span class="float" style="--z:90px;top:-.8rem;left:-1.6rem">Python</span>
+      <span class="float" style="--z:60px;top:20%;right:-1.8rem;animation-delay:-1.2s">YOLO</span>
+      <span class="float" style="--z:110px;bottom:24%;left:-2.2rem;animation-delay:-2.4s">Django</span>
+      <span class="float" style="--z:75px;bottom:-.8rem;right:-1rem;animation-delay:-3.6s">Android</span>
     </div>
   </div>
 </section>
